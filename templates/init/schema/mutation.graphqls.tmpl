@@ -25,8 +25,8 @@ Will return amount of effected records and edges, as well as the resulting
 entity ids, if any."""
     disassemble(input: DisassembleInput!): DisassembleOutput! @hasPrivilege(privilege: "tilores/mutation.disassemble")
 
-    """RemoveConnectionBan removes a connection ban between entities."""
-    removeConnectionBan(input: RemoveConnectionBanInput!): RemoveConnectionBanOutput! @hasPrivilege(privilege: "tilores/mutation.removeConnectionBan")
+    """RemoveConnectionBan does nothing. Connection bans were removed."""
+    removeConnectionBan(input: RemoveConnectionBanInput!): RemoveConnectionBanOutput! @hasPrivilege(privilege: "tilores/mutation.removeConnectionBan") @deprecated(reason: "Connection bans were removed. This mutation does nothing.")
 }
 
 """SubmitInput the data input to be submitted."""
@@ -47,12 +47,12 @@ input SubmitWithPreviewInput {
 input DisassembleInput @goModel(model: "github.com/tilotech/tilores-plugin-api/dispatcher.DisassembleInput") {
     edges: [DisassembleEdgeInput!]
     recordIDs: [ID!]
-    createConnectionBan: Boolean
+    createConnectionBan: Boolean @deprecated(reason: "Connection bans were removed. This value is ignored.") @goField(forceResolver: true)
     meta: DisassembleMeta
 }
 
-"""RemoveConnectionBanInput information used for removing a connection ban."""
-input RemoveConnectionBanInput @goModel(model: "github.com/tilotech/tilores-plugin-api/dispatcher.RemoveConnectionBanInput") {
+"""RemoveConnectionBanInput is the input of the deprecated removeConnectionBan."""
+input RemoveConnectionBanInput {
     reference: ID!
     entityID: ID!
     others: [ID!]!
@@ -71,8 +71,8 @@ input DisassembleEdgeInput @goModel(model: "github.com/tilotech/tilores-plugin-a
     b: ID!
 }
 
-"""ConnectionBanMeta provides information who removed a connection ban and why."""
-input ConnectionBanMetaInput @goModel(model: "github.com/tilotech/tilores-plugin-api/dispatcher.RemoveConnectionBanMeta") {
+"""ConnectionBanMetaInput is part of the input of the deprecated removeConnectionBan."""
+input ConnectionBanMetaInput {
     user: String!
     reason: String!
 }
@@ -93,7 +93,7 @@ type DisassembleOutput @goModel(model: "github.com/tilotech/tilores-plugin-api/d
     triggered: Boolean!
 }
 
-"""RemoveConnectionBanOutput provides information regarding the connection ban removal."""
+"""RemoveConnectionBanOutput is the output of the deprecated removeConnectionBan."""
 type RemoveConnectionBanOutput{
     removed: Boolean!
 }

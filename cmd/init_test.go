@@ -49,6 +49,10 @@ func TestInit(t *testing.T) {
 				// the same scope as an acknowledge
 				"foobar/graph/entitystream.resolvers.go": "r.Dispatcher.AcknowledgeEntityStreamEvents",
 				"foobar/schema/entitystream.graphqls":    `entityStreamEvents(input: EntityStreamEventsInput!): EntityStreamEventsOutput! @hasPrivilege(privilege: "tilores/mutation.entityStream")`,
+				// connection bans were removed, the mutation stays deprecated as a
+				// no-op that does not reach the dispatcher
+				"foobar/schema/mutation.graphqls":    `@deprecated(reason: "Connection bans were removed. This mutation does nothing.")`,
+				"foobar/graph/mutation.resolvers.go": "return &model.RemoveConnectionBanOutput{Removed: true}, nil",
 			},
 		},
 		"create project without path argument with module path": {
