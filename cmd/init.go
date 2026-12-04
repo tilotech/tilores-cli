@@ -14,7 +14,7 @@ var (
 
 const (
 	goPluginVersion  = "v0.2.0"
-	pluginAPIVersion = "v0.29.0"
+	pluginAPIVersion = "v0.30.0"
 	gqlgenVersion    = "v0.17.97"
 	insightsVersion  = "v0.6.0"
 	awsLambdaVersion = "v1.50.0"
