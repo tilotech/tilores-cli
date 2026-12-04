@@ -2,6 +2,7 @@ package pkg
 
 import (
 	"fmt"
+	"io/fs"
 	"sort"
 	"strconv"
 	"strings"
@@ -14,11 +15,16 @@ import (
 // The folders are sorted by their version, because their names sort v0.100.0
 // before v0.24.0.
 func ListUpgrades(version string) ([]string, error) {
+	return listUpgrades(templates.Upgrades, version)
+}
+
+// listUpgrades reads the upgrade folders from the folder "upgrades" of fsys.
+func listUpgrades(fsys fs.FS, version string) ([]string, error) {
 	ver, err := parseVersion(version)
 	if err != nil {
 		return nil, err
 	}
-	upgradeFolders, err := templates.Upgrades.ReadDir("upgrades")
+	upgradeFolders, err := fs.ReadDir(fsys, "upgrades")
 	if err != nil {
 		return nil, err
 	}
@@ -53,7 +59,11 @@ func ListUpgrades(version string) ([]string, error) {
 //
 // This version can be used for a fresh init.
 func LatestUpgradeVersion() (string, error) {
-	upgrades, err := ListUpgrades("v0.0.0")
+	return latestUpgradeVersion(templates.Upgrades)
+}
+
+func latestUpgradeVersion(fsys fs.FS) (string, error) {
+	upgrades, err := listUpgrades(fsys, "v0.0.0")
 	if err != nil {
 		return "", err
 	}
