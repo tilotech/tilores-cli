@@ -57,14 +57,15 @@ its parts. The returned entity is the one of the first submitted record and may
 differ from the entity the case was created for.
 
 A case is stale, and leaves the queue, once its submitted records are all gone.
-A case with deferred candidates is also stale once one of its records has a
-newer version or was deleted, and a case whose candidates are all deferred once
-no deferred link connects two existing records in different entities any more:
-other links joined them, or the records of the candidate are gone. A case for
-two entities is stale once the records of the other entity are all gone or all
-its records share one entity. Nothing is locked for a stale case. A stale case
-whose records other links joined is rechecked by a PROCESS, which keeps those
-links; every other stale case is removed.
+A case with deferred candidates is also stale once a submitted record was
+deleted or the submitted record of every link has a newer version, and a case
+whose candidates are all deferred once no deferred link connects two existing
+records in different entities any more: other links joined them, or the records
+of the candidate are gone. A case for two entities is stale once the records of
+the other entity are all gone or all its records share one entity. Nothing is
+locked for a stale case. A stale case whose records other links joined is
+rechecked by a PROCESS, which keeps those links; every other stale case is
+removed.
 
 The claim fails with tilores.entity_busy while one of these entities is locked
 by another operation: an ingest, the assembly of a decision that was just
